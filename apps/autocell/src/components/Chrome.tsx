@@ -16,12 +16,26 @@ interface TitleBarProps {
   onMinimize?: () => void;
   onMaximize: () => void;
   onClose: () => void;
+  /** Im Browser: statt der Fensterknöpfe nur ein Knopf für den Vollbildmodus. */
+  onToggleFullscreen?: () => void;
   /** Desktop: Fenster lässt sich an der Titelleiste verschieben (Doppelklick maximiert). */
   dragRegion?: boolean;
 }
 
-export function TitleBar({ theme, title, menu, onMinimize, onMaximize, onClose, dragRegion }: TitleBarProps) {
+/** Ob die Seite gerade im Vollbild läuft (auch per F11 oder Esc umgeschaltet). */
+function useFullscreen(): boolean {
+  const [on, setOn] = useState(() => typeof document !== 'undefined' && !!document.fullscreenElement);
+  useEffect(() => {
+    const update = () => setOn(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', update);
+    return () => document.removeEventListener('fullscreenchange', update);
+  }, []);
+  return on;
+}
+
+export function TitleBar({ theme, title, menu, onMinimize, onMaximize, onClose, onToggleFullscreen, dragRegion }: TitleBarProps) {
   const drag = dragRegion ? { 'data-tauri-drag-region': true } : {};
+  const fullscreen = useFullscreen();
   return (
     <header className="titlebar" {...drag}>
       {theme === 'retro' ? (
@@ -31,17 +45,30 @@ export function TitleBar({ theme, title, menu, onMinimize, onMaximize, onClose, 
       )}
       {menu}
       <div className="titlebar-title" {...drag}>{title}</div>
-      <div className="window-controls">
-        <button className="wc" aria-label="Minimieren" onClick={onMinimize} disabled={!onMinimize}>
-          <Icon.minus size={14} strokeWidth={theme === 'retro' ? 3 : 1.75} />
-        </button>
-        <button className="wc" aria-label="Maximieren" onClick={onMaximize}>
-          {theme === 'retro' ? <Icon.restore size={16} strokeWidth={2} /> : <Icon.square size={13} />}
-        </button>
-        <button className="wc wc-close" aria-label="Schließen" onClick={onClose}>
-          <Icon.close size={theme === 'retro' ? 18 : 14} strokeWidth={theme === 'retro' ? 3 : 1.75} />
-        </button>
-      </div>
+      {onToggleFullscreen ? (
+        <div className="window-controls">
+          <button
+            className="wc"
+            aria-label={fullscreen ? 'Vollbild beenden' : 'Vollbild'}
+            title={fullscreen ? 'Vollbild beenden (F11)' : 'Vollbild (F11)'}
+            onClick={onToggleFullscreen}
+          >
+            {fullscreen ? <Icon.fullscreenExit size={16} strokeWidth={theme === 'retro' ? 2.5 : 1.75} /> : <Icon.fullscreen size={16} strokeWidth={theme === 'retro' ? 2.5 : 1.75} />}
+          </button>
+        </div>
+      ) : (
+        <div className="window-controls">
+          <button className="wc" aria-label="Minimieren" onClick={onMinimize} disabled={!onMinimize}>
+            <Icon.minus size={14} strokeWidth={theme === 'retro' ? 3 : 1.75} />
+          </button>
+          <button className="wc" aria-label="Maximieren" onClick={onMaximize}>
+            {theme === 'retro' ? <Icon.restore size={16} strokeWidth={2} /> : <Icon.square size={13} />}
+          </button>
+          <button className="wc wc-close" aria-label="Schließen" onClick={onClose}>
+            <Icon.close size={theme === 'retro' ? 18 : 14} strokeWidth={theme === 'retro' ? 3 : 1.75} />
+          </button>
+        </div>
+      )}
     </header>
   );
 }

@@ -868,6 +868,7 @@ export function App() {
       onMinimize={isDesktop() ? () => void minimizeDesktopWindow() : undefined}
       onMaximize={isDesktop() ? () => void toggleMaximizeDesktopWindow() : toggleFullscreen}
       onClose={requestQuit}
+      onToggleFullscreen={isDesktop() ? undefined : toggleFullscreen}
       dragRegion={isDesktop()}
     />
   );

@@ -6,6 +6,13 @@ Alle nennenswerten Änderungen an AutoCell. Die Versionsnummern folgen
 Die Version 2.0.0 ist eine vollständige Neuentwicklung. Sie ersetzt die frühere
 Version 1 und ist zu deren Dateien nicht kompatibel.
 
+## [2.4.1] – 2026-10-23
+
+### Geändert
+- Web-Version: Statt der Fensterknöpfe (Minimieren, Maximieren, Schließen), die
+  im Browser keine Funktion hatten, zeigt die Titelleiste nur noch einen Knopf
+  zum Ein- und Ausschalten des Vollbilds. Die Desktop-App bleibt unverändert.
+
 ## [2.4.0] – 2026-10-08
 
 ### Neu

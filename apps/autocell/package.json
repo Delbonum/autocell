@@ -1,6 +1,6 @@
 {
   "name": "@autocell/app",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "description": "AutoCell – Benutzeroberfläche (Web und Desktop)",
   "type": "module",

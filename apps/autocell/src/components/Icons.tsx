@@ -53,6 +53,8 @@ export const Icon = {
   folder: (p: IconProps) => <Svg {...p}><path d="M3 6h7l2 2h9v11H3z" /></Svg>,
   close: (p: IconProps) => <Svg {...p}><path d="M6 6l12 12M18 6L6 18" /></Svg>,
   square: (p: IconProps) => <Svg {...p}><rect x="5" y="5" width="14" height="14" /></Svg>,
+  fullscreen: (p: IconProps) => <Svg {...p}><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></Svg>,
+  fullscreenExit: (p: IconProps) => <Svg {...p}><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /></Svg>,
   restore: (p: IconProps) => <Svg {...p}><rect x="4" y="9" width="11" height="11" /><path d="M9 9V4h11v11h-5" /></Svg>,
   up: (p: IconProps) => <Svg {...p}><path d="M6 15l6-6 6 6" /></Svg>,
   down: (p: IconProps) => <Svg {...p}><path d="M6 9l6 6 6-6" /></Svg>,
